@@ -74,7 +74,7 @@
     try {
       const r = LIVE ? await fetch('https://formsubmit.co/ajax/info@evopros.ca', {method: 'POST', headers: {'Accept': 'application/json'}, body: fd}) : {ok: true};
       if (!r.ok) throw 0;
-      $('done-t').textContent = LIVE ? `${lead.need} estimate, ${lead.when.toLowerCase()}. We'll text ${$('ph').value.trim()}.` : 'This is a preview, so nothing was sent. On evopros.ca this books the estimate.';
+      $('done-t').textContent = LIVE ? `${lead.need} estimate, ${lead.when.toLowerCase()}. We'll text ${$('ph').value.trim()} within 24 hours.` : 'This is a preview, so nothing was sent. On evopros.ca this books the estimate.';
       track('generate_lead', {project: lead.need, area: lead.area || 'outside', best_time: lead.when, currency: 'CAD', value: 1}, 'Lead');
       $('change').style.visibility = 'hidden';
       go(3); bars.forEach(b => b.classList.add('on'));
