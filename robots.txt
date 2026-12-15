@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://evopros.ca/sitemap.xml
