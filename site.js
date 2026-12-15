@@ -43,6 +43,8 @@
       else if (v.src) v.pause();
     }, {rootMargin: '200px 0px'}).observe(v);
   });
+  const top = document.querySelector('.top');
+  if (top) { const st = () => top.classList.toggle('stuck', scrollY > 8); addEventListener('scroll', st, {passive: true}); st(); }
   const bar = document.getElementById('mbar'), first = document.querySelector('[data-first]');
   if (bar && first) new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting), {threshold: .1}).observe(first);
 })();

@@ -154,3 +154,9 @@ section{padding:46px 0}
 .do figure:has(a)::after{content:"\2192";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--br)}
 }
 @media (max-width:860px){.jobs.rail{scroll-padding-inline:18px}}
+/* header follows on scroll, with a booking button */
+.top{position:sticky;top:0;z-index:25;background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax);transition:box-shadow .2s}
+.top.stuck{box-shadow:0 0 0 100vmax var(--paper),0 1px 0 100vmax var(--line)}
+.top .hbook{padding:0 20px;min-height:44px;font-size:.95rem;white-space:nowrap}
+@media (max-width:860px){.top{position:static}.top .hbook{display:none}.mbar{grid-template-columns:2.1fr 1fr 1fr}.mbar a.main{font-size:.95rem}}
+@media (min-width:861px){html{scroll-padding-top:96px}}
