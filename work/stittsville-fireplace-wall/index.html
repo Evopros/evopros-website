@@ -436,5 +436,142 @@ footer a:hover{color:var(--brl)}
   new IntersectionObserver(([e]) => { mbar.classList.toggle('show', !e.isIntersecting); fb.classList.toggle('show', !e.isIntersecting); }, {threshold: .25}).observe(document.querySelector('.jtop'));
 })();
 </script>
+<!-- booking form: opens from every "Book a free estimate" button (Izzy, Dec 16). The postal code check in the hero stays as it is. -->
+<style>
+#bk{border:0;padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100svh - 24px);border-radius:22px;background:var(--bg,#F4F1EC);color:var(--ink,#0B1B2B);box-shadow:0 30px 80px rgba(2,27,51,.35);font-family:var(--font,system-ui,sans-serif)}
+#bk::backdrop{background:rgba(2,27,51,.62)}
+#bk[open]{animation:bkin .28s var(--ease,ease) both}
+@keyframes bkin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#bk .bk-in{padding:clamp(20px,4vw,32px);overflow:auto;max-height:calc(100svh - 24px)}
+#bk .bk-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--surface,#E7E1D7);color:var(--accent,#021B33);font-size:22px;line-height:1;cursor:pointer}
+#bk h3{outline:none;margin:0 40px 6px 0;font-size:clamp(2rem,6vw,2.6rem);font-weight:300;color:var(--accent,#021B33)}
+#bk h3 b{color:var(--br,#86622f)}
+#bk .bk-sub{margin:0 0 18px;color:var(--muted,#56606B);font-size:.95rem}
+#bk .bk-l{display:block;margin:16px 0 8px;font-weight:700;font-size:.9rem;color:var(--accent,#021B33)}
+#bk .bk-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#bk .bk-opts{display:flex;flex-wrap:wrap;gap:8px}
+#bk .bk-o{border:1.5px solid var(--line,#E3DED5);background:#fff;color:var(--ink,#0B1B2B);border-radius:999px;padding:10px 16px;font:inherit;font-size:.95rem;cursor:pointer;transition:border-color .15s,background .15s}
+#bk .bk-seg .bk-o{border-radius:14px;padding:14px 12px;font-weight:700;text-align:left}
+#bk .bk-seg .bk-o small{display:block;font-weight:400;color:var(--muted,#56606B);font-size:.8rem;margin-top:2px}
+#bk .bk-o:hover{border-color:var(--br,#86622f)}
+#bk .bk-o[aria-pressed="true"]{border-color:var(--accent,#021B33);background:var(--accent,#021B33);color:#fff}
+#bk .bk-o[aria-pressed="true"] small{color:rgba(255,255,255,.75)}
+#bk .bk-f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#bk .bk-f .full{grid-column:1/-1}
+#bk input,#bk textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line,#E3DED5);background:#fff;border-radius:12px;padding:13px 14px;font:inherit;font-size:16px;color:var(--ink,#0B1B2B)}
+#bk input:focus,#bk textarea:focus{outline:none;border-color:var(--br,#86622f)}
+#bk textarea{min-height:84px;resize:vertical}
+#bk .bk-msg{min-height:1.2em;margin:12px 0 0;color:#B3261E;font-size:.9rem}
+#bk .bk-go{margin-top:14px;width:100%;justify-content:center;border:0;cursor:pointer;background:var(--br,#86622f);color:#fff}
+#bk .bk-note{margin:10px 0 0;text-align:center;color:var(--muted,#56606B);font-size:.85rem}
+#bk .bk-done{text-align:center;padding:16px 0 6px}
+#bk .bk-done .tick{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--ok,#2E7D4F);color:#fff;margin-bottom:12px}
+#bk .bk-done p{color:var(--muted,#56606B);margin:8px 0 0}
+@media (max-width:560px){#bk{width:100%;max-width:100%;max-height:94svh;margin:auto 0 0;border-radius:22px 22px 0 0}#bk .bk-in{max-height:94svh}#bk .bk-f{grid-template-columns:1fr}}
+</style>
+<dialog id="bk" aria-labelledby="bk-h">
+  <button class="bk-x" type="button" aria-label="Close">&times;</button>
+  <div class="bk-in">
+    <form id="bkf" novalidate>
+      <h3 id="bk-h" tabindex="-1" autofocus>Book a free <b>estimate</b></h3>
+      <p class="bk-sub">Tell us about the job. Izzy gets back to you within 24 hours.</p>
+
+      <span class="bk-l" id="bk-kl">Is it for a home or a business?</span>
+      <div class="bk-seg" id="bk-kind" role="group" aria-labelledby="bk-kl">
+        <button type="button" class="bk-o" data-v="Residential">Residential<small>House, condo or rental</small></button>
+        <button type="button" class="bk-o" data-v="Commercial">Commercial<small>Office, shop or other business</small></button>
+      </div>
+
+      <span class="bk-l" id="bk-jl">What type of job?</span>
+      <div class="bk-opts" id="bk-job" role="group" aria-labelledby="bk-jl"></div>
+
+      <span class="bk-l">Your details</span>
+      <div class="bk-f">
+        <input id="bk-nm" placeholder="Full name" autocomplete="name" aria-label="Full name">
+        <input id="bk-ph" type="tel" placeholder="Phone number" autocomplete="tel" inputmode="tel" aria-label="Phone number">
+        <input id="bk-em" type="email" placeholder="Email" autocomplete="email" aria-label="Email">
+        <input id="bk-pc" placeholder="Postal code" autocomplete="postal-code" maxlength="7" aria-label="Postal code">
+        <textarea class="full" id="bk-tx" placeholder="A few words about the job (optional)" aria-label="A few words about the job"></textarea>
+      </div>
+      <p class="bk-msg" id="bk-msg" role="alert"></p>
+      <button class="btn bk-go" type="submit" id="bk-go">Send my request</button>
+      <p class="bk-note">Free and no obligation. Rather talk? Call <a href="tel:+13435768588">(343) 576-8588</a>.</p>
+    </form>
+    <div class="bk-done" id="bk-done" hidden>
+      <span class="tick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <h3>Request <b>sent.</b></h3>
+      <p id="bk-dt"></p>
+    </div>
+  </div>
+</dialog>
+<script>
+(() => {
+  const d = document.getElementById('bk'); if (!d || !d.showModal) return;
+  const $ = id => document.getElementById(id);
+  const JOBS = {
+    Residential: ['Kitchen', 'Bathroom', 'Basement', 'Flooring or paint', 'Something else'],
+    Commercial: ['Office', 'Shop or retail', 'Something else']
+  };
+  const lead = {kind: '', job: '', from: ''};
+  const tr = (n, p, f) => { try { window.gtag && gtag('event', n, p || {}); } catch (e) {} try { f && window.fbq && fbq('track', f); } catch (e) {} };
+  const press = (box, b) => box.querySelectorAll('.bk-o').forEach(o => o.setAttribute('aria-pressed', o === b));
+  const fillJobs = () => {
+    $('bk-job').innerHTML = (JOBS[lead.kind] || JOBS.Residential).map(j => `<button type="button" class="bk-o" data-v="${j}">${j}</button>`).join('');
+    lead.job = '';
+  };
+  fillJobs();
+  $('bk-kind').addEventListener('click', e => { const b = e.target.closest('.bk-o'); if (!b) return; press($('bk-kind'), b); lead.kind = b.dataset.v; fillJobs(); });
+  $('bk-job').addEventListener('click', e => { const b = e.target.closest('.bk-o'); if (!b) return; press($('bk-job'), b); lead.job = b.dataset.v; });
+
+  const open = from => {
+    lead.from = from;
+    const hero = document.getElementById('pc');
+    if (hero && hero.value && !$('bk-pc').value) $('bk-pc').value = hero.value.toUpperCase();
+    d.showModal(); tr('open_booking', {button: from});
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href="#check"], a[href="/#check"], a[href="#book"], a[href="/#book"]'); if (!a) return;
+    e.preventDefault(); open((a.innerText || 'Book').replace(/\s+/g, ' ').trim().slice(0, 40));
+  });
+  if (location.hash === '#book') setTimeout(() => open('Link'), 300);
+  d.querySelector('.bk-x').addEventListener('click', () => d.close());
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+
+  $('bkf').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('bk-msg'), nm = $('bk-nm').value.trim(), ph = $('bk-ph').value.trim(), em = $('bk-em').value.trim();
+    const pc = $('bk-pc').value.toUpperCase().replace(/\s+/g, '');
+    const bad = (t, el) => { msg.textContent = t; if (el) el.focus(); };
+    if (!lead.kind) return bad('Pick residential or commercial.');
+    if (!lead.job) return bad('Pick the type of job.');
+    if (!nm) return bad('Add your name.', $('bk-nm'));
+    if (ph.replace(/[^\d]/g, '').length < 10) return bad('Add a phone number we can reach you on.', $('bk-ph'));
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return bad('Add an email we can reply to.', $('bk-em'));
+    if (!/^[A-Z]\d[A-Z](\d[A-Z]\d)?$/.test(pc)) return bad('Add your postal code, like K2M 2B1.', $('bk-pc'));
+    msg.textContent = '';
+    const postal = pc.length > 3 ? pc.slice(0, 3) + ' ' + pc.slice(3) : pc;
+    const go = $('bk-go'); go.disabled = true; go.textContent = 'Sending…';
+    const fd = new FormData();
+    fd.append('_subject', `New estimate request: ${lead.kind}, ${lead.job}, ${postal}`);
+    fd.append('_template', 'table'); fd.append('_captcha', 'false'); fd.append('_replyto', em);
+    fd.append('Residential or commercial', lead.kind); fd.append('Type of job', lead.job);
+    fd.append('Name', nm); fd.append('Phone', ph); fd.append('Email', em); fd.append('Postal code', postal);
+    fd.append('About the job', $('bk-tx').value.trim() || '(nothing added)');
+    fd.append('Clicked', lead.from); fd.append('Page', location.pathname);
+    // only evopros.ca sends; preview links show a note instead
+    const LIVE = /(^|\.)evopros\.ca$/.test(location.hostname);
+    try {
+      const r = LIVE ? await fetch('https://formsubmit.co/ajax/info@evopros.ca', {method: 'POST', headers: {'Accept': 'application/json'}, body: fd}) : {ok: true};
+      if (!r.ok) throw 0;
+      $('bk-dt').textContent = LIVE ? `Thanks, ${nm.split(' ')[0]}. Izzy will text or email you within 24 hours to set a time.` : 'This is a preview, so nothing was sent. On evopros.ca this sends the request to Evopros.';
+      $('bkf').hidden = true; $('bk-done').hidden = false;
+      tr('generate_lead', {project: lead.job, kind: lead.kind, form: 'booking', currency: 'CAD', value: 1}, 'Lead');
+    } catch (err) {
+      go.disabled = false; go.textContent = 'Send my request';
+      msg.innerHTML = 'That didn\'t go through. Please call or text <a href="tel:+13435768588">(343) 576-8588</a>.';
+    }
+  });
+})();
+</script>
 </body>
 </html>
